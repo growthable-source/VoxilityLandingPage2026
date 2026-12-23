@@ -3,7 +3,7 @@ import { LegalShell } from "@/components/sections/LegalShell";
 
 const TITLE = "Acceptable Use Policy — Xovera";
 const DESCRIPTION =
-  "The rules for using the Xovera AI, Xovera Ads, and Xovera Go software platforms — what's allowed, what isn't, and what you're responsible for as a user.";
+  "The rules for using the Xovera AI and Xovera Go software platforms — what's allowed, what isn't, and what you're responsible for as a user.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function AcceptableUsePage() {
     <LegalShell
       title="Acceptable Use Policy"
       lastUpdated="April 27, 2026"
-      intro="This Acceptable Use Policy applies to all users of the Xovera software platforms — Xovera AI (app.xovera.io), Xovera Ads (ads.xovera.io), and Xovera Go (go.xovera.io). By accessing or using a Xovera platform, you agree to comply with this Policy."
+      intro="This Acceptable Use Policy applies to all users of the Xovera software platforms — Xovera AI (app.xovera.io) and Xovera Go (go.xovera.io). By accessing or using a Xovera platform, you agree to comply with this Policy."
     >
       <p>
         If you&rsquo;re using Xovera under a Services Agreement, this Policy
