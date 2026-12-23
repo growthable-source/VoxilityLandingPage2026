@@ -5,7 +5,10 @@ const cols = [
   {
     title: "Platform",
     links: [
-      { l: "Xovera Ads", h: "https://ads.xovera.io/", external: true },
+      {
+        l: "Facebook & Instagram ads (Australia)",
+        h: "/facebook-instagram-ads-australia",
+      },
       { l: "Xovera AI", h: "https://app.xovera.io/", external: true },
       { l: "Xovera Go", h: "https://go.xovera.io/", external: true },
     ],

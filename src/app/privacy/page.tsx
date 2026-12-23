@@ -3,7 +3,7 @@ import { LegalShell } from "@/components/sections/LegalShell";
 
 const TITLE = "Privacy Policy — Xovera";
 const DESCRIPTION =
-  "How Xovera collects, uses, and protects your information when you visit our site, contact us, or use the Xovera AI, Xovera Ads, or Xovera Go platforms.";
+  "How Xovera collects, uses, and protects your information when you visit our site, contact us, or use the Xovera AI or Xovera Go platforms.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
     <LegalShell
       title="Privacy Policy"
       lastUpdated="April 27, 2026"
-      intro="This Privacy Policy describes how Xovera collects, uses, and protects personal information when you visit our website, contact us, or use the Xovera AI, Xovera Ads, or Xovera Go platforms."
+      intro="This Privacy Policy describes how Xovera collects, uses, and protects personal information when you visit our website, contact us, or use the Xovera AI or Xovera Go platforms."
     >
       <p>
         We aim to be straightforward. If anything in this policy is unclear,
