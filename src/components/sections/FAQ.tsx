@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: "What happens to the leads we already have in our CRM?",
-    a: "We work them. From day one, an outbound nurture flow runs over your existing list — appointment confirmations, no-show recovery, and six-month reactivation. Most clients see meaningful revenue from leads they'd already paid for.",
+    a: "We work them. From day one, an outbound nurture flow can run over your existing list — appointment confirmations, no-show recovery, and reactivation. Results depend on the list, the offer and consent to contact those people.",
   },
   {
     q: "Can we cancel and keep our number / data?",

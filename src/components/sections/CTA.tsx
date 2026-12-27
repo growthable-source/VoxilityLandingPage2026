@@ -52,7 +52,8 @@ export function CTA() {
 
           <p className="mx-auto mt-6 max-w-[58ch] text-balance text-lg leading-relaxed text-muted-foreground">
             Share a few details below and someone senior on our team will
-            reach out within 24 hours to set up a 30-minute call.
+            reach out within 24 hours to set up a 30-minute call. This form
+            requests the call; it does not book a calendar slot on its own.
           </p>
         </div>
 

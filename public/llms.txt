@@ -2,11 +2,15 @@
 
 > Xovera is a revenue-architecture company for appointment-driven service businesses. It bundles Meta ads, landing pages, and the Xovera AI conversational + agentic platform (AI receptionist) into one accountable system — from ad click to booked appointment. The AI answers calls, texts, DMs, and web chats in seconds, qualifies the lead, and books it straight onto the calendar, 24/7 in 30+ languages.
 
-Xovera serves gyms and fitness studios, med spas, dental practices, medical weight-loss clinics, home-services companies, and chiropractic/PT clinics, with customers primarily in the US and Canada. It integrates with GoHighLevel, HubSpot, and industry booking systems such as Mindbody, ABC Fitness, and Club Automation. Marketing agencies can whitelabel the entire system.
+Xovera serves gyms and fitness studios, med spas, dental practices, medical weight-loss clinics, home-services companies, and chiropractic/PT clinics. The main site is written for a US and Canadian audience. Xovera also offers managed Facebook and Instagram ads for Australian service businesses, covering the landing page, lead follow-up, booking and CRM through to a booked appointment. It integrates with GoHighLevel, HubSpot, and industry booking systems such as Mindbody, ABC Fitness, and Club Automation. Marketing agencies can whitelabel the entire system.
 
 ## Main pages
 
 - [Home](https://www.xovera.io/): What Xovera is and how the end-to-end system works
+- [Facebook & Instagram ads Australia](https://www.xovera.io/facebook-instagram-ads-australia): Managed Meta ads for Australian businesses, with landing page, follow-up and booking
+- [Guides](https://www.xovera.io/guides): Australian buyer guides on choosing an ads agency and turning Meta enquiries into booked appointments
+- [Choosing a Facebook & Instagram ads agency in Australia](https://www.xovera.io/guides/choosing-facebook-instagram-ads-agency-australia): Ownership, contracts, reporting and red flags
+- [After a Meta ad enquiry](https://www.xovera.io/guides/meta-ad-enquiry-to-booked-appointment): Follow-up, Spam Act basics, booking and measurement
 - [For agencies](https://www.xovera.io/agencies): Whitelabel partnership for marketing agencies
 - [AI for gyms](https://www.xovera.io/ai-for-gyms): AI receptionist for gyms and fitness studios
 - [AI for med spas](https://www.xovera.io/ai-for-med-spas): AI receptionist for med spas
@@ -24,3 +28,4 @@ Xovera serves gyms and fitness studios, med spas, dental practices, medical weig
 
 - [Xovera AI app](https://app.xovera.io/): The conversational + agentic AI platform (free while in beta)
 - Contact: hello@xovera.io
+- Strategy calls: use the form on https://www.xovera.io/#contact or https://www.xovera.io/facebook-instagram-ads-australia#contact

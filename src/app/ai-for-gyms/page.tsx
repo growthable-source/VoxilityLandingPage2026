@@ -74,9 +74,9 @@ const integrations = [
 ];
 
 const demoMetrics = [
-  { v: "<60s", l: "average reply time" },
-  { v: "3.2×", l: "more tours booked" },
-  { v: "0", l: "leads to voicemail" },
+  { v: "Seconds", l: "to first response on a new lead" },
+  { v: "Tours", l: "booked onto the calendar" },
+  { v: "Follow-up", l: "until the lead books or opts out" },
 ];
 
 const setupSteps = [

@@ -42,9 +42,9 @@ export async function generateMetadata({
 }
 
 const stats = [
-  { v: "Up to 35%", l: "of inbound calls to service businesses go unanswered" },
-  { v: "47m", l: "median time before a new form fill gets its first reply" },
-  { v: "78%", l: "of callers buy from whoever responds first" },
+  { v: "Calls", l: "missed calls are one input in the estimate, using your answers" },
+  { v: "Reply", l: "slow first replies are treated as lost follow-up, not a published benchmark" },
+  { v: "Yours", l: "the calculator uses your numbers; it is not a Xovera result" },
 ];
 
 const nextSteps = [

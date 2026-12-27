@@ -9,6 +9,7 @@ const cols = [
         l: "Facebook & Instagram ads (Australia)",
         h: "/facebook-instagram-ads-australia",
       },
+      { l: "Australian buyer guides", h: "/guides" },
       { l: "Xovera AI", h: "https://app.xovera.io/", external: true },
       { l: "Xovera Go", h: "https://go.xovera.io/", external: true },
     ],

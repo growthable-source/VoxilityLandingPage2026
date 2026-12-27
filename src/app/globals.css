@@ -651,6 +651,87 @@
   border-color: hsl(var(--border) / 0.5);
 }
 
+.guide-prose {
+  color: hsl(var(--muted-foreground));
+  font-size: 16px;
+  line-height: 1.75;
+}
+.guide-prose h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: hsl(var(--foreground));
+}
+.guide-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: hsl(var(--foreground));
+}
+.guide-prose p {
+  margin-bottom: 1rem;
+}
+.guide-prose ul,
+.guide-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+}
+.guide-prose ul {
+  list-style-type: disc;
+}
+.guide-prose ol {
+  list-style-type: decimal;
+}
+.guide-prose li {
+  margin-bottom: 0.45rem;
+}
+.guide-prose li::marker {
+  color: hsl(var(--primary-glow) / 0.7);
+}
+.guide-prose strong {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+.guide-prose a {
+  color: hsl(var(--primary-glow));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: hsl(var(--primary-glow) / 0.4);
+}
+.guide-prose a:hover {
+  color: hsl(var(--primary));
+}
+.guide-prose table {
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.guide-prose th,
+.guide-prose td {
+  border: 1px solid hsl(var(--border) / 0.7);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.guide-prose th {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  background: hsl(var(--card));
+}
+.guide-prose .note {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid hsl(var(--border) / 0.6);
+  border-radius: 0.6rem;
+  background: hsl(var(--card));
+  font-size: 14px;
+}
+
 /* Equalizer bars for the voice-sample player */
 @keyframes voice-bar {
   from {

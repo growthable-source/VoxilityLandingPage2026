@@ -9,6 +9,9 @@ import { cn } from "@/lib/cn";
 export function HeroStack({ className }: { className?: string }) {
   return (
     <div className={cn("relative isolate w-full max-w-[440px]", className)}>
+      <p className="mb-3 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        Illustrative product preview · not a live client account
+      </p>
       {/* Glow halo */}
       <div
         aria-hidden

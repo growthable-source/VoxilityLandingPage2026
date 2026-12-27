@@ -48,6 +48,7 @@ interface ButtonAsButton
 interface ButtonAsLink extends CommonProps {
   href: string;
   external?: boolean;
+  "data-cta"?: string;
 }
 
 type ButtonProps = ButtonAsButton | ButtonAsLink;
@@ -72,7 +73,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         );
       }
       return (
-        <Link href={href} className={classes}>
+        <Link
+          href={href}
+          className={classes}
+          {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+        >
           {children}
         </Link>
       );

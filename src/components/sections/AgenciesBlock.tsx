@@ -35,8 +35,7 @@ export function AgenciesBlock() {
             <p className="mt-5 max-w-[60ch] text-[16px] leading-relaxed text-muted-foreground md:text-[17px]">
               You already run Meta ads for clients. We provide the landing
               page, the AI, and the CRM as a productized offer wrapped under
-              your name — typically $2–5k/mo additional MRR per client,
-              without hiring.
+              your name, without hiring a second delivery team.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -52,10 +51,10 @@ export function AgenciesBlock() {
 
           <div className="relative lg:col-span-5">
             <div className="grid grid-cols-2 gap-3">
-              <Stat label="Avg MRR added per client" value="$3.4k" />
+              <Stat label="Offer" value="Whitelabel" />
               <Stat label="Onboarding to live" value="14 days" hot />
-              <Stat label="Margin after our cost" value="55–70%" />
-              <Stat label="Churn (12mo cohort)" value="<6%" />
+              <Stat label="You keep" value="The client" />
+              <Stat label="We run" value="The system" />
             </div>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { GoogleTag } from "@/components/GoogleTag";
 import { Clarity } from "@/components/Clarity";
 import { ChatWidget } from "@/components/ChatWidget";
+import { OrganicFunnelTracker } from "@/components/OrganicFunnelTracker";
 import { buildMeasurementBootstrap } from "@/lib/measurementBootstrap";
 import "./globals.css";
 
@@ -161,6 +162,7 @@ export default function RootLayout({
         <GoogleTag />
         <Clarity />
         <ChatWidget />
+        <OrganicFunnelTracker />
       </body>
     </html>
   );

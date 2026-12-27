@@ -37,7 +37,7 @@ export const medSpas: Vertical = {
     metrics: [
       { v: "24/7", l: "every call answered — lunch, nights, weekends" },
       { v: "Seconds", l: "to book an appointment, not hours to call back" },
-      { v: "$7,800+", l: "lifetime value of a client you keep off voicemail" },
+      { v: "Booked", l: "appointments written back to your calendar" },
     ],
     demoPrompts: [
       "Ask about Botox pricing",
@@ -79,9 +79,9 @@ export const medSpas: Vertical = {
     lede:
       "Your busiest booking windows — lunch, evenings, weekends — are exactly when the front desk can't get to the phone. And in aesthetics, the caller doesn't leave a voicemail. They call the next spa on the list.",
     stats: [
-      { v: "Up to 35%", l: "of calls to salons and med spas go unanswered" },
-      { v: "$7,800+", l: "lifetime value of a single med spa client" },
-      { v: "78%", l: "of callers book with whoever answers first" },
+      { v: "Missed", l: "calls during lunch, evenings and weekends" },
+      { v: "Value", l: "a kept client is worth more than a missed call" },
+      { v: "First", l: "callers often book whoever answers" },
     ],
   },
 
@@ -300,7 +300,7 @@ export const medSpas: Vertical = {
   calcCopy: {
     h1: { before: "See what ", highlight: "missed calls", after: " cost your med spa." },
     subhead:
-      "Up to 35% of calls to med spas go unanswered, and aesthetics clients book with whoever answers first. Sixty seconds, a few questions, and you'll have a working estimate — in appointments and dollars.",
+      "Missed calls and slow replies cost med spas appointments. Sixty seconds, a few questions, and you'll have a working estimate — in appointments and dollars. The figures are planning estimates, not measured client results.",
     crossLink:
       "Curious what missed calls and slow replies cost your med spa today? Run the 60-second calculator.",
     section: {

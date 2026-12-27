@@ -13,7 +13,7 @@ const pillars = [
     icon: Megaphone,
     eyebrow: "01 · Acquire",
     title: "Meta paid ads, run with intent.",
-    body: "Lead-generation and appointment-booking campaigns across Facebook and Instagram, deployed and iterated through our own in-house ads launcher. The goal is booked appointments — not impressions.",
+    body: "Lead-generation and appointment-booking campaigns across Facebook and Instagram, planned, launched and refined in Meta Ads Manager. The goal is booked appointments — not impressions.",
     bullets: [
       "Creative built per campaign",
       "Daily optimization based on real performance signals",

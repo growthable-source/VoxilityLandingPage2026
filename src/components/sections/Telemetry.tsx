@@ -23,8 +23,11 @@ export function Telemetry({ className }: { className?: string }) {
         "letterbox relative w-full overflow-hidden border-y border-border/50 bg-card/40 backdrop-blur-md",
         className,
       )}
-      aria-label="Xovera live telemetry"
+      aria-label="Illustrative Xovera dashboard figures"
     >
+      <p className="px-5 pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground md:px-8">
+        Illustrative dashboard · example figures, not live client results
+      </p>
       <div className="grid grid-cols-2 gap-x-6 gap-y-6 px-5 py-5 md:grid-cols-3 md:px-8 lg:grid-cols-6 lg:gap-x-10">
         {stats.map((s, i) => (
           <div
