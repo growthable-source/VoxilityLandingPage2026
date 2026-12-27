@@ -5,8 +5,11 @@
 // Responsibilities:
 //  1. Consent Mode v2 defaults, queued before any Google tag or GTM loads.
 //  2. A consent update hook (window.xoveraUpdateConsent) for a future CMP.
-//  3. Host guard: GTM (and therefore the staged G-N0LDZ5R7CM tag) loads only on
-//     Xovera hosts. voxility.ai serves the same HTML but must not load GTM.
+//  3. Host guard: GTM and the Xovera GA4 property G-N0LDZ5R7CM load only on
+//     Xovera hosts. voxility.ai serves the same HTML but must not load them.
+//     The published GTM container currently has no tags. AW-11078657396 lists
+//     G-KZKZLYH7E3 as a linked destination; organic events must not be sent
+//     there or to Google Ads.
 //  4. Sanitised page_location / page_referrer pushed to dataLayer for GTM.
 //
 // The sanitiser below mirrors src/lib/analyticsSanitize.ts (unit-tested).
@@ -16,12 +19,15 @@ import {
   SENSITIVE_QUERY_KEYS,
 } from "@/lib/analyticsSanitize";
 
-/** Hosts on which GTM-MZJFTGNK (with G-N0LDZ5R7CM) may load. */
+/** Hosts on which GTM-MZJFTGNK and the Xovera GA4 property may load. */
 export const XOVERA_MEASUREMENT_HOSTS: readonly string[] = [
   "www.xovera.io",
   "xovera.io",
   "start.xovera.io",
 ];
+
+/** Xovera GA4 measurement ID. Public in page source. Env var still wins. */
+export const XOVERA_GA4_ID = "G-N0LDZ5R7CM";
 
 /**
  * Consent Mode v2 defaults. "granted" matches today's implicit behaviour, so
@@ -59,6 +65,8 @@ const BOOTSTRAP_JS = [
   "function refresh(){try{var cur=clean(w.location.href);if(cur===lastLoc)return;lastRef=lastLoc;lastLoc=cur;w.dataLayer.push({event:'xovera_page_context',xovera_measurement_host:allowed,page_location:cur,page_referrer:lastRef});}catch(e){}}",
   "try{var hs=w.history;['pushState','replaceState'].forEach(function(k){var o=hs&&hs[k];if(typeof o!=='function')return;hs[k]=function(){var r=o.apply(this,arguments);setTimeout(refresh,0);return r;};});w.addEventListener('popstate',function(){setTimeout(refresh,0);});}catch(e){}",
   "if(!allowed)return;",
+  "w.__XOVERA_GA4_ID=C.ga4Id||'';",
+  "if(C.ga4Id){var g=d.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(C.ga4Id);(d.head||d.documentElement).appendChild(g);gtag('js',new Date());gtag('config',C.ga4Id,{send_page_view:true,page_location:lastLoc,page_referrer:lastRef});}",
   "w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});",
   "var f=d.getElementsByTagName('script')[0],j=d.createElement('script');",
   "j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(C.gtmId);",
@@ -66,9 +74,13 @@ const BOOTSTRAP_JS = [
   "}catch(e){}})(window,document);",
 ].join("\n");
 
-export function buildMeasurementBootstrap(gtmId: string): string {
+export function buildMeasurementBootstrap(
+  gtmId: string,
+  ga4Id: string = XOVERA_GA4_ID,
+): string {
   const cfg = JSON.stringify({
     gtmId,
+    ga4Id,
     hosts: XOVERA_MEASUREMENT_HOSTS,
     consent: CONSENT_DEFAULTS,
     keys: SENSITIVE_QUERY_KEYS,

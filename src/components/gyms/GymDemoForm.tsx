@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useFormStartTime } from "@/lib/useFormStartTime";
 import { newMetaEventId, readUtmParams, trackDemoRequest } from "@/lib/tracking";
 
 const LEADS_PER_MONTH = ["Under 50", "50–200", "200–500", "500+"];
@@ -43,7 +44,7 @@ export function GymDemoForm() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   // Anti-spam — same contract as the contact form.
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useFormStartTime();
   const [honeypot, setHoneypot] = useState("");
 
   const fieldId = useId();

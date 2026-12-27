@@ -47,8 +47,17 @@ export function OrganicFunnelTracker() {
       trackCtaClick(labelled || href || "cta", text || labelled || "cta");
     };
 
+    let bookingRecorded = false;
     const onMessage = (event: MessageEvent) => {
+      const origin = event.origin.toLowerCase();
+      const trusted =
+        origin.includes("leadconnectorhq.com") ||
+        origin.includes("msgsndr.com") ||
+        origin.includes("crm.voxility.ai") ||
+        origin.includes("xovera.io");
+      if (!trusted || bookingRecorded) return;
       if (isBookingConfirmation(event.data)) {
+        bookingRecorded = true;
         trackBookingConfirmed("calendar-widget");
       }
     };

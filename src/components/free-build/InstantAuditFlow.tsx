@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useFormStartTime } from "@/lib/useFormStartTime";
 import {
   AnalysisProgress,
   type AnalysisPhase,
@@ -29,6 +31,7 @@ const POLL_MS = 3000;
 type Analysis = AnalysisPhase;
 
 export function InstantAuditFlow() {
+  const router = useRouter();
   const [stage, setStage] = useState<"url" | "analysing" | "no-site">("url");
   const [website, setWebsite] = useState("");
   const [urlError, setUrlError] = useState<string | null>(null);
@@ -62,7 +65,7 @@ export function InstantAuditFlow() {
   const [contactDone, setContactDone] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useFormStartTime();
   const [honeypot, setHoneypot] = useState("");
 
   // ── Poll the analysis while it runs ────────────────────────────────────────
@@ -88,9 +91,9 @@ export function InstantAuditFlow() {
   // ── Both halves done → open the report ─────────────────────────────────────
   useEffect(() => {
     if (contactDone && analysis !== "running" && token) {
-      window.location.href = `/audit/${token}`;
+      router.push(`/audit/${token}`);
     }
-  }, [contactDone, analysis, token]);
+  }, [contactDone, analysis, token, router]);
 
   const start = async (event: React.FormEvent) => {
     event.preventDefault();

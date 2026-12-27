@@ -27,7 +27,7 @@ const pillars = [
     body: "Each campaign gets its own purpose-built page — designed, written, and deployed by us, on infrastructure we control. Connected directly to the AI and CRM stack so every submission flows into follow-up immediately.",
     bullets: [
       "Live in around 10 days, iterated weekly",
-      "Mobile-first, sub-1s load, global edge CDN",
+      "Mobile-first pages on a global CDN",
       "Form, call, and SMS routed through Xovera AI",
     ],
   },

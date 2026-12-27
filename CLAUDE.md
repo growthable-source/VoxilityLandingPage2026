@@ -7,7 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run dev` — Next.js dev server with Turbopack (default port 3000).
 - `npm run build` — production build.
 - `npm start` — serve the production build on **port 3010** (not 3000).
-- `npm run lint` — `next lint`.
+- `npm run lint` — ESLint via `eslint .` (Next 16 no longer ships `next lint`).
+- `npm run typecheck` — `tsc --noEmit`.
+- `npm test` — Node test runner for attribution and booking helpers.
 
 No test framework is configured.
 

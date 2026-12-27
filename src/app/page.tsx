@@ -12,12 +12,13 @@ import { AgenciesBlock } from "@/components/sections/AgenciesBlock";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTA } from "@/components/sections/CTA";
 import { Footer } from "@/components/sections/Footer";
+import { StickyAuCta } from "@/components/sections/StickyAuCta";
 
 export default function HomePage() {
   return (
     <>
       <Nav />
-      <main>
+      <main className="pb-24 md:pb-0">
         <Hero />
         <div className="letterbox-divider" aria-hidden />
         <Platform />
@@ -36,6 +37,7 @@ export default function HomePage() {
         <CTA />
       </main>
       <Footer />
+      <StickyAuCta />
     </>
   );
 }

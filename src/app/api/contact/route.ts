@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { buildStrategyCallBookingUrl } from "@/lib/booking";
 import { capiContextFromRequest, sendMetaCapiEvents } from "@/lib/metaCapi";
 
 const MIN_FORM_DURATION_MS = 3000;
@@ -152,5 +153,13 @@ export async function POST(request: Request) {
     capiContextFromRequest(request),
   );
 
-  return NextResponse.json({ ok: true, accepted: true });
+  return NextResponse.json({
+    ok: true,
+    accepted: true,
+    bookingUrl: buildStrategyCallBookingUrl({
+      name: firstName,
+      email,
+      phone,
+    }),
+  });
 }

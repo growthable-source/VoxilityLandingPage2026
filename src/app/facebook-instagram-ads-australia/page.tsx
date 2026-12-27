@@ -22,6 +22,10 @@ import {
 } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import {
+  AU_CONTRACT_MARKETING_ANSWER,
+  AU_OFFER_SUMMARY,
+} from "@/lib/offer";
+import {
   Card,
   CardBody,
   CardEyebrow,
@@ -129,7 +133,11 @@ const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "Pricing depends on your goals and scope. We'll go through it with you on a call before anything is agreed.",
+    a: `${AU_OFFER_SUMMARY} Ad spend is separate and paid to Meta from your own ad account. We'll confirm the exact scope on the strategy call.`,
+  },
+  {
+    q: "How does the contract work?",
+    a: AU_CONTRACT_MARKETING_ANSWER,
   },
   {
     q: "Do you guarantee results?",
@@ -137,7 +145,7 @@ const faqs = [
   },
   {
     q: "How do we get started?",
-    a: "Send a few details through the form on this page and someone senior on our team will get in touch to set up a 30-minute call.",
+    a: "Send a few details through the form on this page. After a successful enquiry you can pick a time on the strategy-call calendar. If the calendar is unavailable, someone senior will still get in touch.",
   },
 ];
 
@@ -227,7 +235,8 @@ export default function FacebookInstagramAdsAustraliaPage() {
             </Button>
           </div>
           <p className="mt-5 text-[14px] text-muted-foreground">
-            Ad spend is separate and paid to Meta directly from your own ad account.
+            {AU_OFFER_SUMMARY} Ad spend is separate and paid to Meta directly
+            from your own ad account.
           </p>
         </Section>
 

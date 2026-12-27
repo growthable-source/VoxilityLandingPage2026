@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalShell } from "@/components/sections/LegalShell";
 
 const TITLE = "Terms of Service — Xovera";
@@ -44,7 +45,7 @@ export default function TermsPage() {
         <strong>Software platforms.</strong> Xovera AI and Xovera Go are
         software-as-a-service products. Your use of each platform is also
         governed by our{" "}
-        <a href="/acceptable-use">Acceptable Use Policy</a>.
+        <Link href="/acceptable-use">Acceptable Use Policy</Link>.
       </p>
       <p>
         <strong>Xovera Go (whitelabel).</strong> Xovera Go is a whitelabel
@@ -92,7 +93,7 @@ export default function TermsPage() {
         <li>Provide accurate information and reasonable cooperation to enable our services</li>
         <li>Comply with all applicable laws (advertising standards, telecommunications laws, healthcare or financial regulations relevant to your industry, etc.)</li>
         <li>Maintain ownership of, and rights to, any content, data, or assets you provide</li>
-        <li>Use our platforms in accordance with the <a href="/acceptable-use">Acceptable Use Policy</a></li>
+        <li>Use our platforms in accordance with the <Link href="/acceptable-use">Acceptable Use Policy</Link></li>
       </ul>
       <p>
         You&rsquo;re responsible for the content of your own ads, landing
@@ -103,7 +104,7 @@ export default function TermsPage() {
       <h2>5. Xovera responsibilities</h2>
       <ul>
         <li>Perform services with reasonable care and professional skill</li>
-        <li>Keep your data confidential and secure (subject to our <a href="/privacy">Privacy Policy</a>)</li>
+        <li>Keep your data confidential and secure (subject to our <Link href="/privacy">Privacy Policy</Link>)</li>
         <li>Provide reasonable support during business hours, with senior contact for material issues</li>
         <li>Make reasonable efforts to maintain platform availability; specific uptime SLAs apply only when committed in your Order Form</li>
       </ul>

@@ -335,7 +335,8 @@ export function trackFreeBuildLead(pain: string, metaEventId?: string) {
  * The lead opened their audit page. Only reachable from the emailed link, so it
  * doubles as email validation — the address is real and they are reading it.
  */
-export function trackAuditViewed(_token: string) {
+export function trackAuditViewed(token: string) {
+  void token;
   const eventId = newMetaEventId();
   fbqEvent("trackCustom", "AuditViewed", {}, eventId);
   mirrorToCapi([{ name: "AuditViewed", eventId }]);

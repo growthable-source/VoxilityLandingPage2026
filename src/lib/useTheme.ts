@@ -1,10 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "vx-theme";
+const listeners = new Set<() => void>();
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
 
 function readInitialTheme(): Theme {
   if (typeof document === "undefined") return "dark";
@@ -18,35 +23,41 @@ function applyTheme(next: Theme) {
   root.style.colorScheme = next;
 }
 
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== STORAGE_KEY) return;
+    const v = e.newValue;
+    if (v === "light" || v === "dark") {
+      applyTheme(v);
+      emit();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function subscribeMounted() {
+  return () => {};
+}
+
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setThemeState(readInitialTheme());
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== STORAGE_KEY) return;
-      const v = e.newValue;
-      if (v === "light" || v === "dark") {
-        applyTheme(v);
-        setThemeState(v);
-      }
-    };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
-  }, []);
+  const theme = useSyncExternalStore(subscribe, readInitialTheme, () => "dark" as Theme);
+  const mounted = useSyncExternalStore(
+    subscribeMounted,
+    () => true,
+    () => false,
+  );
 
   const setTheme = useCallback((next: Theme) => {
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {}
     applyTheme(next);
-    setThemeState(next);
+    emit();
   }, []);
 
   const toggle = useCallback(() => {

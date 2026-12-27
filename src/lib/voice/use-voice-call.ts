@@ -38,7 +38,9 @@ export function useVoiceCall(options: VoiceCallOptions = {}) {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startedAtRef = useRef<number | null>(null);
   const onEndedRef = useRef(options.onEnded);
-  onEndedRef.current = options.onEnded;
+  useEffect(() => {
+    onEndedRef.current = options.onEnded;
+  }, [options.onEnded]);
 
   const teardown = useCallback(async () => {
     if (timerRef.current) {

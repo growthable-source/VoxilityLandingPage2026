@@ -15,6 +15,8 @@ import {
   trackFormStart,
   trackFormSubmit,
 } from "@/lib/organicEvents";
+import { StrategyCallCalendar } from "@/components/sections/StrategyCallCalendar";
+import { useFormStartTime } from "@/lib/useFormStartTime";
 
 const AD_SPEND = [
   "Less than $2,000",
@@ -84,10 +86,11 @@ export function ContactForm() {
   );
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [bookingUrl, setBookingUrl] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
   // Anti-spam
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useFormStartTime();
   const [honeypot, setHoneypot] = useState("");
   const formStarted = useRef(false);
 
@@ -181,6 +184,7 @@ export function ContactForm() {
         error?: string;
         ok?: boolean;
         accepted?: boolean;
+        bookingUrl?: string | null;
       };
       if (!res.ok) {
         throw new Error(json.error ?? "Something went wrong.");
@@ -189,6 +193,7 @@ export function ContactForm() {
       // Honeypot and time-trap responses stay { ok: true } without accepted.
       if (json.accepted === true) {
         trackFormSubmit("contact");
+        if (json.bookingUrl) setBookingUrl(json.bookingUrl);
       }
       setSubmitted(true);
     } catch (err) {
@@ -212,11 +217,18 @@ export function ContactForm() {
           <h3 className="text-balance text-2xl font-semibold tracking-tight text-foreground md:text-[28px]">
             Thanks, {data.firstName}.
           </h3>
-          <p className="mx-auto mt-3 max-w-[44ch] text-balance text-[15px] leading-relaxed text-muted-foreground">
-            Someone senior on our team will reach out within 24 hours to set up
-            the call. If anything&rsquo;s urgent, reply to the email
-            confirmation we just sent.
-          </p>
+          {bookingUrl ? (
+            <StrategyCallCalendar
+              bookingUrl={bookingUrl}
+              firstName={data.firstName}
+            />
+          ) : (
+            <p className="mx-auto mt-3 max-w-[44ch] text-balance text-[15px] leading-relaxed text-muted-foreground">
+              Your details are with our team. Someone senior will reach out
+              within 24 hours to set up the call. This form requests the call;
+              it does not confirm a calendar booking on its own.
+            </p>
+          )}
         </div>
       </div>
     );

@@ -17,7 +17,7 @@ const navItems = [
   },
   { label: "Guides", href: "/guides" },
   { label: "Xovera AI", href: "/#voxai" },
-  { label: "Proof", href: "/#proof" },
+  { label: "Reporting", href: "/#proof" },
   { label: "Agencies", href: "/agencies" },
 ];
 

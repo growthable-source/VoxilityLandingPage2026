@@ -51,9 +51,9 @@ export function CTA() {
           </h2>
 
           <p className="mx-auto mt-6 max-w-[58ch] text-balance text-lg leading-relaxed text-muted-foreground">
-            Share a few details below and someone senior on our team will
-            reach out within 24 hours to set up a 30-minute call. This form
-            requests the call; it does not book a calendar slot on its own.
+            Share a few details below. After a successful enquiry you can pick
+            a time on the strategy-call calendar. If the calendar is
+            unavailable, someone senior will still reach out within 24 hours.
           </p>
         </div>
 

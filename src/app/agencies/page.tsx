@@ -58,8 +58,8 @@ const valueProps = [
   },
   {
     icon: Repeat,
-    title: "$2–5k MRR per client",
-    body: "On top of your existing ad-management retainer. You keep the client relationship; we run the delivery system.",
+    title: "A systems retainer, not ads-only",
+    body: "On top of your existing ad-management retainer. You keep the client relationship; we run the delivery system. Economics depend on your pricing and retention.",
   },
   {
     icon: Wrench,
@@ -262,8 +262,8 @@ export default function AgenciesPage() {
                   <p className="text-[15px] leading-relaxed text-muted-foreground md:text-base">
                     We work best with agencies that already run Meta or Google
                     ads, have at least three retained clients, and want to
-                    upgrade from $1k/month ads-only retainers to $3–5k/month
-                    systems retainers. If you&rsquo;re a freelancer,
+                    move from ads-only retainers to a fuller systems
+                    retainer. If you&rsquo;re a freelancer,
                     we&rsquo;d be happy to send a referral link instead. If
                     you&rsquo;re an enterprise agency with internal ops,
                     we&rsquo;re probably overkill for what you need.
@@ -304,7 +304,7 @@ export default function AgenciesPage() {
                 Share your client mix,
                 <br />
                 <span className="text-gradient">
-                  and we&rsquo;ll model the MRR uplift.
+                  and we&rsquo;ll walk through the partner economics.
                 </span>
               </h2>
               <p className="mx-auto mt-6 max-w-[58ch] text-balance text-lg leading-relaxed text-muted-foreground">
@@ -316,8 +316,8 @@ export default function AgenciesPage() {
                 <Button
                   variant="hero"
                   size="xl"
-                  href="https://cal.com/xovera/partner"
-                  external
+                  href="/#contact"
+                  data-cta="agencies-partner-strategy-call"
                 >
                   Book partner inquiry
                 </Button>

@@ -28,4 +28,4 @@ Xovera serves gyms and fitness studios, med spas, dental practices, medical weig
 
 - [Xovera AI app](https://app.xovera.io/): The conversational + agentic AI platform (free while in beta)
 - Contact: hello@xovera.io
-- Strategy calls: use the form on https://www.xovera.io/#contact or https://www.xovera.io/facebook-instagram-ads-australia#contact
+- Strategy calls: use the form on https://www.xovera.io/#contact or https://www.xovera.io/facebook-instagram-ads-australia#contact. After a successful enquiry, qualified visitors can book a time on the Xovera strategy-call calendar.

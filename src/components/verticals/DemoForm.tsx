@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useFormStartTime } from "@/lib/useFormStartTime";
 import { newMetaEventId, readUtmParams, trackDemoRequest } from "@/lib/tracking";
 import type { Vertical } from "@/lib/verticals/types";
 
@@ -48,7 +49,7 @@ export function DemoForm({ vertical }: { vertical: Vertical }) {
   const [submitted, setSubmitted] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useFormStartTime();
   const [honeypot, setHoneypot] = useState("");
   const fieldId = useId();
 

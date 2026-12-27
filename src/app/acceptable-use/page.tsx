@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalShell } from "@/components/sections/LegalShell";
 
 const TITLE = "Acceptable Use Policy — Xovera";
@@ -29,7 +30,7 @@ export default function AcceptableUsePage() {
     >
       <p>
         If you&rsquo;re using Xovera under a Services Agreement, this Policy
-        supplements the <a href="/terms">Terms of Service</a>.
+        supplements the <Link href="/terms">Terms of Service</Link>.
       </p>
 
       <h2>1. Account responsibilities</h2>

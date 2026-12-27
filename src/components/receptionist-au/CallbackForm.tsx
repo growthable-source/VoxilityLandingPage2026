@@ -1,8 +1,9 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useFormStartTime } from "@/lib/useFormStartTime";
 import { isFullName, isPlausibleName, isValidAuPhone } from "@/lib/leadValidation";
 import { newMetaEventId, readUtmParams, trackReceptionistAuLead } from "@/lib/tracking";
 
@@ -43,7 +44,7 @@ export function CallbackForm() {
 
   // Anti-spam. The API route drops anything with `website` filled or a
   // sub-3-second fill time; keep both or genuine submissions start vanishing.
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useFormStartTime();
   const [honeypot, setHoneypot] = useState("");
 
   const uid = useId();
