@@ -76,10 +76,13 @@ export default function GuidesIndexPage() {
             <span aria-current="page">Guides</span>
           </nav>
           <SectionEyebrow>Australian guides</SectionEyebrow>
-          <SectionHeading>
+          <h1
+            className="max-w-[22ch] text-balance text-4xl font-semibold tracking-tight text-foreground md:text-5xl lg:text-6xl"
+            style={{ lineHeight: 1.04, letterSpacing: "-0.03em" }}
+          >
             Practical guides before you{" "}
             <span className="text-gradient">hire or follow up.</span>
-          </SectionHeading>
+          </h1>
           <SectionLede>
             Two buyer guides for Australian service businesses: how to choose a
             Facebook and Instagram ads agency, and what has to happen after a

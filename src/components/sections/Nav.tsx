@@ -100,7 +100,7 @@ export function Nav() {
       {open && (
         <nav
           id="mobile-nav"
-          className="border-t border-border/40 bg-background/95 px-5 py-4 lg:hidden"
+          className="border-t border-border/40 bg-background px-5 py-4 lg:hidden"
         >
           <ul className="space-y-1">
             {navItems.map((item) => (
