@@ -12,14 +12,18 @@ import {
   TEARDOWN_AREAS,
 } from "@/components/free-build/content";
 import { Section, SectionEyebrow, SectionHeading, SectionLede } from "@/components/ui/Section";
+import { CAMPAIGN_PAGE_ROBOTS, campaignPageUrl } from "@/lib/seoPolicy";
+
+const PAGE_URL = campaignPageUrl("/free-website");
 
 // A paid-traffic landing page: it must never compete with the real site in
-// search, and it is deliberately absent from sitemap.ts.
+// search, so it stays crawlable, noindexed, and absent from sitemap.ts.
 export const metadata: Metadata = {
   title: "Free Website Built Today + Live Teardown | Xovera",
   description:
     "A brand new website, built free and delivered today. Enter your web address and we'll analyse your current site on the spot — the build is yours to keep.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: PAGE_URL },
+  robots: CAMPAIGN_PAGE_ROBOTS,
 };
 
 export default function FreeWebsitePage() {

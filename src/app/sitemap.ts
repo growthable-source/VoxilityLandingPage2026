@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL as BASE_URL } from "@/lib/seoPolicy";
 import { VERTICAL_SLUGS } from "@/lib/verticals";
-
-const BASE_URL = "https://www.xovera.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
