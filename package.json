@@ -8,7 +8,7 @@
     "start": "next start -p 3010",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/organicAttribution.test.ts src/lib/booking.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/organicAttribution.test.ts src/lib/booking.test.ts src/lib/seoPolicy.test.ts",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

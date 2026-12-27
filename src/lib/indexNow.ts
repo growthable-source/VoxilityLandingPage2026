@@ -1,5 +1,7 @@
 // IndexNow notifies participating search engines when public URLs change.
 // The key file must be reachable at https://www.xovera.io/<key>.txt
+// Paid-campaign pages stay off this list: they are noindexed and must not be
+// submitted for indexing.
 
 export const INDEXNOW_KEY = "aefc1a1b186f2889e39ce6e4fc6ab990";
 export const INDEXNOW_HOST = "www.xovera.io";

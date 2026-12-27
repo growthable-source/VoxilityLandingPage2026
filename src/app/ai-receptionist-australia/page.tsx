@@ -11,16 +11,20 @@ import {
   STEPS,
 } from "@/components/receptionist-au/content";
 import { Section, SectionEyebrow, SectionHeading, SectionLede } from "@/components/ui/Section";
+import { CAMPAIGN_PAGE_ROBOTS, campaignPageUrl } from "@/lib/seoPolicy";
+
+const PAGE_URL = campaignPageUrl("/ai-receptionist-australia");
 
 // A paid-traffic landing page for an Australian campaign: it must never
-// compete with the real site in search, and it is deliberately absent from
-// sitemap.ts. Australian English is intentional here — see the scoped
-// exception in the tone guide for geo-targeted campaign pages.
+// compete with the real site in search, so it stays crawlable, noindexed,
+// and absent from sitemap.ts. Australian English is intentional here — see
+// the scoped exception in the tone guide for geo-targeted campaign pages.
 export const metadata: Metadata = {
   title: "AI Receptionist for Australian Businesses | Xovera",
   description:
     "Every call answered in under three rings, day and night. It qualifies the enquiry, books it into your calendar, and texts back anyone you miss.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: PAGE_URL },
+  robots: CAMPAIGN_PAGE_ROBOTS,
 };
 
 export default function AiReceptionistAustraliaPage() {
