@@ -63,16 +63,12 @@ export function VoiceDemo({ vertical }: { vertical: Vertical }) {
 
   // Fallback mode: no API base configured, or the endpoint reported the
   // demo agent isn't live yet (503). Same graceful sample + book-a-demo.
-  const [fallback, setFallback] = useState(!VOICE_DEMO_CONFIGURED);
-  const [fallbackLaunched, setFallbackLaunched] = useState(false);
-  useEffect(() => {
-    if (state === "unavailable") {
-      // The visitor already tapped Answer — skip the fallback's own launch
-      // button and land straight on the sample + book-a-demo content.
-      setFallback(true);
-      setFallbackLaunched(true);
-    }
-  }, [state]);
+  // Fallback mode: no API base configured, or the endpoint reported the
+  // demo agent isn't live yet (503). Same graceful sample + book-a-demo.
+  // If the visitor already tapped Answer, skip the fallback launch button.
+  const fallback = !VOICE_DEMO_CONFIGURED || state === "unavailable";
+  const [sampleLaunched, setSampleLaunched] = useState(false);
+  const fallbackLaunched = sampleLaunched || state === "unavailable";
 
   return (
     <div className="conic-border rounded-2xl">
@@ -165,7 +161,7 @@ export function VoiceDemo({ vertical }: { vertical: Vertical }) {
               <button
                 type="button"
                 onClick={() => {
-                  setFallbackLaunched(true);
+                  setSampleLaunched(true);
                   trackVoiceDemoStart(vertical.slug);
                 }}
                 className="group inline-flex h-16 items-center gap-4 rounded-full bg-gradient-primary pl-3 pr-8 text-primary-foreground shadow-primary transition-smooth hover:scale-[1.02] hover:shadow-glow"

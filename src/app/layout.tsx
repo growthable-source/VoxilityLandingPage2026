@@ -5,6 +5,7 @@ import { MetaPixel } from "@/components/MetaPixel";
 import { GoogleTag } from "@/components/GoogleTag";
 import { Clarity } from "@/components/Clarity";
 import { ChatWidget } from "@/components/ChatWidget";
+import { ChatPromptGuard } from "@/components/ChatPromptGuard";
 import { OrganicFunnelTracker } from "@/components/OrganicFunnelTracker";
 import { buildMeasurementBootstrap } from "@/lib/measurementBootstrap";
 import "./globals.css";
@@ -83,14 +84,15 @@ export const viewport: Viewport = {
 
 const themeInitScript = `(function(){try{var s=localStorage.getItem('vx-theme');var sys=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var t=(s==='light'||s==='dark')?s:sys;var d=document.documentElement;d.classList.toggle('dark',t==='dark');d.classList.toggle('light',t==='light');d.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}})();`;
 
-// Google Tag Manager, host-scoped. The bootstrap below sets Consent Mode v2
-// defaults, pushes sanitised page_location / page_referrer, and loads the
-// container only on Xovera hosts (www.xovera.io, xovera.io, start.xovera.io).
-// voxility.ai serves this same HTML and must not load GTM-MZJFTGNK.
-// See src/lib/measurementBootstrap.ts.
+// Google Tag Manager and GA4, host-scoped. The bootstrap below sets Consent
+// Mode v2 defaults, pushes sanitised page_location / page_referrer, and loads
+// GTM-MZJFTGNK plus G-N0LDZ5R7CM only on Xovera hosts (www.xovera.io,
+// xovera.io, start.xovera.io). voxility.ai serves this same HTML and must not
+// load those Xovera tags. See src/lib/measurementBootstrap.ts.
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-MZJFTGNK";
+const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-N0LDZ5R7CM";
 
-const measurementBootstrap = buildMeasurementBootstrap(GTM_ID);
+const measurementBootstrap = buildMeasurementBootstrap(GTM_ID, GA4_ID);
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -162,6 +164,7 @@ export default function RootLayout({
         <GoogleTag />
         <Clarity />
         <ChatWidget />
+        <ChatPromptGuard />
         <OrganicFunnelTracker />
       </body>
     </html>

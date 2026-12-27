@@ -6,7 +6,7 @@ import {
   CATCH_POINTS,
   FAQS,
   MONTHLY_BUILD_CAP,
-  PROOF_STATS,
+  REPORT_LINES,
   STACK_ITEMS,
   STEPS,
   TEARDOWN_AREAS,
@@ -105,15 +105,19 @@ function Hero() {
 function Stats() {
   return (
     <section className="border-y border-border/60 bg-muted/30">
+      <p className="mx-auto max-w-[1320px] px-6 pt-8 text-center text-[13px] text-muted-foreground">
+        We report on booked appointments and the path that produced them. We do
+        not publish unnamed client results.
+      </p>
       <div className="mx-auto grid max-w-[1320px] divide-y divide-border/60 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {PROOF_STATS.map((stat) => (
-          <div key={stat.attribution} className="px-6 py-9 text-center">
-            <div className="text-gradient text-4xl font-semibold tracking-tight md:text-5xl">
-              {stat.metric}
-            </div>
-            <p className="mt-2 text-[15px] text-foreground/85">{stat.label}</p>
-            <p className="text-[14px] text-muted-foreground">{stat.detail}</p>
-            <p className="mt-2 text-[12px] text-muted-foreground/75">{stat.attribution}</p>
+        {REPORT_LINES.map((stat) => (
+          <div key={stat.label} className="px-6 py-9 text-center">
+            <p className="text-[18px] font-semibold tracking-tight text-foreground">
+              {stat.label}
+            </p>
+            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+              {stat.detail}
+            </p>
           </div>
         ))}
       </div>

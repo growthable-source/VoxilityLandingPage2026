@@ -291,7 +291,7 @@ function FinalCta() {
           Book my callback
         </a>
         <p className="mt-5 text-[14px] text-muted-foreground">
-          Australian businesses · One call, no lock-in to hear it
+          Australian businesses · One call to hear it
         </p>
       </div>
     </Section>

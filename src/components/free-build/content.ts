@@ -22,29 +22,19 @@ export const ANALYSIS_STEPS = [
   "Writing up the findings in plain English",
 ];
 
-/**
- * The same three client results the site shows in Proof.tsx, carried with their
- * attributions rather than as three naked numbers. If any of these stop being
- * true they need to come off both places.
- */
-export const PROOF_STATS = [
+/** Reporting categories only. No unnamed client results. */
+export const REPORT_LINES = [
   {
-    metric: "+47",
-    label: "bookings a month",
-    detail: "within the first 60 days",
-    attribution: "Scottsdale med spa, 3 locations",
+    label: "Booked appointments",
+    detail: "How many enquiries turned into a booked time, not just a lead.",
   },
   {
-    metric: "94%",
-    label: "of missed calls saved",
-    detail: "up from 0%",
-    attribution: "Charlotte dental, 2 locations",
+    label: "Missed-call recovery",
+    detail: "Whether calls that would have gone to voicemail were answered or followed up.",
   },
   {
-    metric: "$71",
-    label: "cost per booking",
-    detail: "down from $164",
-    attribution: "Denver physio, 4 locations",
+    label: "Cost per booked appointment",
+    detail: "Ad spend set against booked appointments, so cheap leads are not mistaken for results.",
   },
 ];
 

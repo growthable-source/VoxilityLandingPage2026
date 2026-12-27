@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useFormStartTime } from "@/lib/useFormStartTime";
 import { Button } from "@/components/ui/Button";
 import {
   AFTER_HOURS_LABELS,
@@ -77,7 +78,7 @@ export function GymCalculator() {
   const [results, setResults] = useState<GymCalcResults | null>(null);
 
   // Anti-spam — same contract as the contact form.
-  const formStartTime = useRef(Date.now());
+  const formStartTime = useFormStartTime();
   const [honeypot, setHoneypot] = useState("");
 
   const started = useRef(false);

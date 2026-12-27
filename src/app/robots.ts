@@ -8,10 +8,16 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // /audit/* holds a lead's own teardown behind an unguessable token, and
-        // /free-website is a paid-traffic page that must not compete with the
-        // real site in search. Both also carry a noindex tag.
-        disallow: ["/api/", "/audit/", "/free-website"],
+        // /audit/* holds a lead's own teardown behind an unguessable token.
+        // /free-website and /ai-receptionist-australia are paid-traffic pages
+        // that must not compete with the real site in search. Those pages
+        // also carry a noindex tag.
+        disallow: [
+          "/api/",
+          "/audit/",
+          "/free-website",
+          "/ai-receptionist-australia",
+        ],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,

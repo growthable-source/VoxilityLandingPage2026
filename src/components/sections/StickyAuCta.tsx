@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 
 /**
@@ -14,33 +14,49 @@ function liftChatWidget(offsetPx: number) {
   if (widget instanceof HTMLElement) {
     widget.style.bottom = `${offsetPx}px`;
   }
+  if (host instanceof HTMLElement) {
+    host.style.bottom = `${offsetPx}px`;
+  }
 }
 
-/** Persistent strategy-call CTA on Australian organic pages, mobile only. */
+/** Persistent strategy-call CTA on mobile. Hidden once the contact form is on screen. */
 export function StickyAuCta({ href = "#contact" }: { href?: string }) {
+  const [hidden, setHidden] = useState(false);
+
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
-    const apply = () => liftChatWidget(mq.matches ? 92 : 0);
+    const contact = document.getElementById("contact");
+    const apply = () => {
+      const contactVisible =
+        Boolean(contact) &&
+        contact!.getBoundingClientRect().top < window.innerHeight - 80;
+      setHidden(contactVisible);
+      liftChatWidget(mq.matches && !contactVisible ? 96 : mq.matches ? 24 : 0);
+    };
     apply();
-    const id = window.setInterval(apply, 500);
+    const id = window.setInterval(apply, 400);
     mq.addEventListener("change", apply);
+    window.addEventListener("scroll", apply, { passive: true });
     return () => {
       window.clearInterval(id);
       mq.removeEventListener("change", apply);
+      window.removeEventListener("scroll", apply);
       liftChatWidget(0);
     };
   }, []);
 
+  if (hidden) return null;
+
   return (
     <div
       data-sticky-au-cta
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[100000000] border-t border-border/50 bg-background/95 p-3 pr-[4.75rem] backdrop-blur-md md:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[99999990] border-t border-border/50 bg-background/95 p-3 pr-[4.75rem] backdrop-blur-md md:hidden"
     >
       <Button
         href={href}
         variant="hero"
         size="lg"
-        className="pointer-events-auto relative z-[100000001] w-full"
+        className="pointer-events-auto relative z-[99999991] w-full"
         data-cta="sticky-au-strategy-call"
       >
         Book a 30-min strategy call

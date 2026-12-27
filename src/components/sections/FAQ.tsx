@@ -4,11 +4,12 @@ import { useState } from "react";
 import { Section, SectionEyebrow, SectionHeading } from "@/components/ui/Section";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { CONTRACT_MARKETING_ANSWER, US_OFFER_SUMMARY } from "@/lib/offer";
 
 const faqs = [
   {
     q: "Will the AI sound like a robot to my patients?",
-    a: "Not really. Xovera AI uses natural-sounding voices across 30+ languages and accents, tuned for the conversational pacing of clinical and home-services inquiries. Most callers don't realize it's not a person. We can turn that disclosure on or off, depending on your industry's compliance requirements.",
+    a: "The voices are designed to sound natural across 30+ languages and accents, tuned for the conversational pacing of clinical and home-services inquiries. Some callers may still notice it is an AI. We can turn disclosure on or off, depending on your industry's compliance requirements.",
   },
   {
     q: "How fast can we go live?",
@@ -23,8 +24,8 @@ const faqs = [
     a: "We're happy to, though we'll be upfront on the call: the economics work best when the components are connected. Xovera AI tends to catch the leads ads agencies usually hand off and lose, which is what makes the cost-per-booking what it is.",
   },
   {
-    q: "Are there long contracts?",
-    a: "There aren't any. We ask for the first 90 days so the system has time to compound, then it's month-to-month. We'd rather keep clients through results than paperwork.",
+    q: "How does the contract work?",
+    a: `${CONTRACT_MARKETING_ANSWER} ${US_OFFER_SUMMARY} Ad spend is separate.`,
   },
   {
     q: "Who actually does the work?",
