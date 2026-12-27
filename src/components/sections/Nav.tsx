@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { cn } from "@/lib/cn";
 import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navItems = [
-  { label: "System", href: "#system" },
-  { label: "Xovera AI", href: "#voxai" },
-  { label: "Proof", href: "#proof" },
+  { label: "System", href: "/#system" },
+  {
+    label: "Facebook & Instagram ads",
+    href: "/facebook-instagram-ads-australia",
+  },
+  { label: "Xovera AI", href: "/#voxai" },
+  { label: "Proof", href: "/#proof" },
   { label: "Agencies", href: "/agencies" },
 ];
 
@@ -24,7 +29,12 @@ export function Nav() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-fast hover:text-foreground"
+              className={cn(
+                "whitespace-nowrap rounded-md px-3 py-2 text-sm text-muted-foreground transition-fast hover:text-foreground",
+                // Keep the header on one line at tablet/laptop widths.
+                item.href === "/facebook-instagram-ads-australia" &&
+                  "hidden xl:inline-flex",
+              )}
             >
               {item.label}
             </Link>

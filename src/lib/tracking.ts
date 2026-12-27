@@ -335,12 +335,13 @@ export function trackFreeBuildLead(pain: string, metaEventId?: string) {
  * The lead opened their audit page. Only reachable from the emailed link, so it
  * doubles as email validation — the address is real and they are reading it.
  */
-export function trackAuditViewed(token: string) {
+export function trackAuditViewed(_token: string) {
   const eventId = newMetaEventId();
   fbqEvent("trackCustom", "AuditViewed", {}, eventId);
   mirrorToCapi([{ name: "AuditViewed", eventId }]);
   gtagEvent("audit_viewed");
-  pushDataLayer("audit_viewed", { auditToken: token });
+  // The audit token is a private link identifier; never put it in dataLayer.
+  pushDataLayer("audit_viewed");
 }
 
 // ─── AU AI-receptionist campaign (/ai-receptionist-australia) ────────────────

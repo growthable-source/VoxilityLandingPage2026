@@ -3,7 +3,7 @@ import { LegalShell } from "@/components/sections/LegalShell";
 
 const TITLE = "Terms of Service — Xovera";
 const DESCRIPTION =
-  "Terms governing the marketing services and software platforms provided by Xovera, including Xovera AI, Xovera Ads, and Xovera Go.";
+  "Terms governing the marketing services and software platforms provided by Xovera, including Xovera AI and Xovera Go.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function TermsPage() {
     <LegalShell
       title="Terms of Service"
       lastUpdated="April 27, 2026"
-      intro="These Terms govern your use of Xovera's marketing services and software platforms (Xovera AI, Xovera Ads, and Xovera Go). By signing an order form or accessing the platforms, you agree to these Terms."
+      intro="These Terms govern your use of Xovera's marketing services and software platforms (Xovera AI and Xovera Go). By signing an order form or accessing the platforms, you agree to these Terms."
     >
       <p>
         These Terms work together with any signed Order Form or Services
@@ -41,9 +41,9 @@ export default function TermsPage() {
         hosting, conversion analytics, and integration setup.
       </p>
       <p>
-        <strong>Software platforms.</strong> Xovera AI, Xovera Ads, and
-        Xovera Go are software-as-a-service products. Your use of each
-        platform is also governed by our{" "}
+        <strong>Software platforms.</strong> Xovera AI and Xovera Go are
+        software-as-a-service products. Your use of each platform is also
+        governed by our{" "}
         <a href="/acceptable-use">Acceptable Use Policy</a>.
       </p>
       <p>
