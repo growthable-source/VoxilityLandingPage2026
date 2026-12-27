@@ -7,7 +7,7 @@ import { GymCalculator } from "@/components/calculator/GymCalculator";
 export const metadata: Metadata = {
   title: "The 60-Second Missed-Revenue Calculator for Gyms | Xovera",
   description:
-    "Around 23% of calls to service businesses go unanswered. Estimate what missed calls and slow follow-up cost your gym each month — in members and dollars — in about 60 seconds.",
+    "Estimate what missed calls and slow follow-up cost your gym each month — in members and dollars — in about 60 seconds. Results are planning estimates, not measured client outcomes.",
   alternates: { canonical: "https://www.xovera.io/gym-calculator" },
   openGraph: {
     images: ["/opengraph-image"],
@@ -23,16 +23,16 @@ export const metadata: Metadata = {
 
 const stats = [
   {
-    v: "23%",
-    l: "of inbound calls to service businesses go unanswered on average",
+    v: "Calls",
+    l: "missed calls are one input in the estimate, using your answers",
   },
   {
-    v: "47m",
-    l: "median time before a new form fill gets its first reply",
+    v: "Reply",
+    l: "slow first replies are treated as lost follow-up, not a published benchmark",
   },
   {
-    v: "8x",
-    l: "more likely to qualify a lead when you reply within 60 seconds",
+    v: "Yours",
+    l: "the calculator uses your numbers; it is not a Xovera result",
   },
 ];
 
@@ -123,10 +123,10 @@ export default function GymCalculatorPage() {
             </h1>
 
             <p className="mx-auto mt-6 max-w-[56ch] text-balance text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Around 23% of calls to service businesses go unanswered, and
-              leads who wait hours for a reply tend to join somewhere closer to
-              their couch. Sixty seconds, five questions, and you&rsquo;ll have
-              a working estimate — in members and dollars.
+              Missed calls and slow replies cost gyms members. Sixty seconds,
+              five questions, and you&rsquo;ll have a working estimate — in
+              members and dollars. The figures are planning estimates, not
+              measured client results.
             </p>
           </div>
 

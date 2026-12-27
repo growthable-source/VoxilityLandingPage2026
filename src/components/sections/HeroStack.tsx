@@ -101,6 +101,10 @@ export function HeroStack({ className }: { className?: string }) {
         {/* Cursor blink decoration */}
         <span className="absolute -bottom-1 right-6 inline-block h-3 w-1.5 animate-blink bg-primary-glow" />
       </div>
+
+      <p className="relative z-10 mt-5 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        Illustrative product preview · not a live client account
+      </p>
     </div>
   );
 }

@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 
 const AGENCY_TITLE =
-  "Xovera for agencies — Whitelabel the system. Add $2–5k MRR per client.";
+  "Xovera for agencies — Whitelabel the system under your own brand.";
 const AGENCY_DESCRIPTION =
   "Resell our Meta ads, landing pages, and Xovera AI infrastructure under your own brand. Built for 2–15 person agencies.";
 
@@ -59,7 +59,7 @@ const valueProps = [
   {
     icon: Repeat,
     title: "$2–5k MRR per client",
-    body: "On top of your existing ad-management retainer. Most partners see 55–70% margin after our cost, without hiring.",
+    body: "On top of your existing ad-management retainer. You keep the client relationship; we run the delivery system.",
   },
   {
     icon: Wrench,
@@ -92,7 +92,7 @@ const flow = [
   {
     n: "04",
     label: "Compound",
-    body: "Each retained client funds the next sales cycle. Most partners reach profitability on the partnership within two clients.",
+    body: "Each retained client can fund the next sales cycle. Profitability depends on your pricing, retention and delivery costs.",
   },
 ];
 
@@ -154,10 +154,10 @@ export default function AgenciesPage() {
               </div>
 
               <div className="mt-12 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
-                <Stat value="$3.4k" label="avg MRR added per client" hot />
-                <Stat value="14d" label="onboarding to live" />
-                <Stat value="55–70%" label="margin after our cost" />
-                <Stat value="<6%" label="12-mo cohort churn" />
+                <Stat value="Whitelabel" label="under your brand" hot />
+                <Stat value="14d" label="typical onboarding to live" />
+                <Stat value="You" label="own the client relationship" />
+                <Stat value="Us" label="build and operate the system" />
               </div>
             </div>
           </div>

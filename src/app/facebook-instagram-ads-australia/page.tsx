@@ -11,6 +11,9 @@ import {
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { CTA } from "@/components/sections/CTA";
+import { StickyAuCta } from "@/components/sections/StickyAuCta";
+import { AuLocale } from "@/components/AuLocale";
+import { GUIDES } from "@/lib/guides";
 import {
   Section,
   SectionEyebrow,
@@ -177,8 +180,9 @@ const breadcrumbJsonLd = {
 export default function FacebookInstagramAdsAustraliaPage() {
   return (
     <>
+      <AuLocale />
       <Nav />
-      <main>
+      <main className="pb-24 md:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -214,7 +218,7 @@ export default function FacebookInstagramAdsAustraliaPage() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <div className="conic-border inline-flex rounded-md">
-              <Button variant="hero" size="xl" href="#contact">
+              <Button variant="hero" size="xl" href="#contact" data-cta="au-ads-hero-strategy-call">
                 Book a 30-min strategy call
               </Button>
             </div>
@@ -315,6 +319,33 @@ export default function FacebookInstagramAdsAustraliaPage() {
           </div>
         </Section>
 
+        <Section>
+          <div className="mb-10 max-w-[680px]">
+            <SectionEyebrow>Before you enquire</SectionEyebrow>
+            <SectionHeading>
+              Two guides for{" "}
+              <span className="text-gradient">Australian businesses.</span>
+            </SectionHeading>
+            <SectionLede>
+              Use these if you are comparing agencies, or if Meta leads are
+              arriving but not enough of them book.
+            </SectionLede>
+          </div>
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {GUIDES.map((guide) => (
+              <li key={guide.href}>
+                <Link href={guide.href} className="group block h-full">
+                  <Card>
+                    <CardEyebrow>{guide.intent}</CardEyebrow>
+                    <CardTitle>{guide.title}</CardTitle>
+                    <CardBody>{guide.description}</CardBody>
+                  </Card>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         {/* FAQ */}
         <Section id="faq">
           <div className="mb-10 max-w-[680px]">
@@ -347,6 +378,7 @@ export default function FacebookInstagramAdsAustraliaPage() {
         <CTA />
       </main>
       <Footer />
+      <StickyAuCta />
     </>
   );
 }

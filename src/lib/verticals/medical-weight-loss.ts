@@ -38,7 +38,7 @@ export const medicalWeightLoss: Vertical = {
     metrics: [
       { v: "24/7", l: "every inquiry answered — nights, weekends, lunch" },
       { v: "Seconds", l: "to book a consult, not hours to call back" },
-      { v: "$2,000–6,000", l: "lifetime value of a patient who stays on program" },
+      { v: "Booked", l: "consults written back to your calendar" },
     ],
     demoPrompts: [
       "Ask what the program costs",
@@ -80,9 +80,9 @@ export const medicalWeightLoss: Vertical = {
     lede:
       "GLP-1 demand is climbing faster than any front desk can keep up with — and prospects aren't calling just you. They're price-shopping three or four clinics at once, and they start their program with whoever answers first.",
     stats: [
-      { v: "Up to 35%", l: "of calls to clinics go unanswered" },
-      { v: "$2,000–6,000", l: "lifetime value of a weight-loss patient" },
-      { v: "78%", l: "of callers sign up with whoever responds first" },
+      { v: "Missed", l: "calls while the team is with patients" },
+      { v: "Value", l: "a kept program patient is worth more than a missed call" },
+      { v: "First", l: "prospects often start with whoever answers" },
     ],
   },
 
@@ -270,7 +270,7 @@ export const medicalWeightLoss: Vertical = {
   calcCopy: {
     h1: { before: "See what ", highlight: "missed calls", after: " cost your clinic." },
     subhead:
-      "Up to 35% of calls to clinics go unanswered, and prospects sign up with whoever responds first. Sixty seconds, a few questions, and you'll have a working estimate — in patients and dollars.",
+      "Missed calls and slow replies cost clinics new patients. Sixty seconds, a few questions, and you'll have a working estimate — in patients and dollars. The figures are planning estimates, not measured client results.",
     crossLink:
       "Curious what missed calls and slow replies cost your clinic today? Run the 60-second calculator.",
     section: {

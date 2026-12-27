@@ -37,7 +37,7 @@ export const dental: Vertical = {
     metrics: [
       { v: "24/7", l: "every call answered — lunch, nights, weekends" },
       { v: "Seconds", l: "to book an exam, not hours to call back" },
-      { v: "$10k+", l: "lifetime value of a patient you keep off voicemail" },
+      { v: "Booked", l: "exams written back to your calendar" },
     ],
     demoPrompts: [
       "Ask about a new-patient exam",
@@ -79,9 +79,9 @@ export const dental: Vertical = {
     lede:
       "Your busiest call windows — lunch and after work — are exactly when the front desk is chairside with a patient. And a new patient shopping for a dentist rarely leaves a voicemail. They call the next office on the list.",
     stats: [
-      { v: "30–35%", l: "of calls to dental offices go unanswered" },
-      { v: "$1,200+", l: "first-year value of a single new patient" },
-      { v: "78%", l: "of callers book with whoever answers first" },
+      { v: "Missed", l: "calls while the front desk is chairside" },
+      { v: "Value", l: "a kept new patient is worth more than a missed call" },
+      { v: "First", l: "new patients often book whoever answers" },
     ],
   },
 
@@ -269,7 +269,7 @@ export const dental: Vertical = {
   calcCopy: {
     h1: { before: "See what ", highlight: "missed calls", after: " cost your practice." },
     subhead:
-      "Dental offices miss 30–35% of inbound calls, and new patients book with whoever answers first. Sixty seconds, a few questions, and you'll have a working estimate — in patients and dollars.",
+      "Missed calls and slow replies cost dental practices new patients. Sixty seconds, a few questions, and you'll have a working estimate — in patients and dollars. The figures are planning estimates, not measured client results.",
     crossLink:
       "Curious what missed calls and slow replies cost your practice today? Run the 60-second calculator.",
     section: {

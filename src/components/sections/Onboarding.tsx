@@ -34,7 +34,7 @@ const phases = [
       "Daily ad iteration, weekly creative refresh",
       "Outbound nurture flows on stale leads in your CRM",
       "Review-request flow turned on day-after-appointment",
-      "Monthly forecast accuracy ±10% on bookings",
+      "Monthly reporting on spend, leads and booked appointments",
     ],
   },
 ];

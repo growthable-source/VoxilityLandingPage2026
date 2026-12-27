@@ -37,7 +37,7 @@ export const homeServices: Vertical = {
       "When the AC dies or a pipe bursts, the homeowner books whoever picks up. Xovera answers every call, captures the address and the problem, and books the job onto your schedule 24/7 — even when your crew is on a job. Talk to it right now, free — no signup, no card.",
     metrics: [
       { v: "24/7", l: "every call answered — on the job, after hours, weekends" },
-      { v: "78%", l: "of homeowners book with whoever answers first" },
+      { v: "First", l: "homeowners often book whoever answers" },
       { v: "Seconds", l: "to book the visit, not hours to call back" },
     ],
     demoPrompts: [
@@ -80,8 +80,8 @@ export const homeServices: Vertical = {
     lede:
       "Your crew is on a job, so the phone rings out — and the highest-value calls are the ones that come in after hours and on weekends, when the AC just died or the basement is flooding. The homeowner doesn't leave a voicemail. They call the next company on the list.",
     stats: [
-      { v: "78%", l: "of homeowners book with the first company that answers" },
-      { v: "$5k–12k+", l: "value of a single install — a system, water heater, or repipe" },
+      { v: "First", l: "homeowners often book the first company that answers" },
+      { v: "Installs", l: "high-value jobs often start with an answered call" },
       { v: "Nights & weekends", l: "when the highest-value emergency calls come in" },
     ],
   },
@@ -270,7 +270,7 @@ export const homeServices: Vertical = {
   calcCopy: {
     h1: { before: "See what ", highlight: "missed calls", after: " cost your shop." },
     subhead:
-      "78% of homeowners book with whoever answers first, and the calls that ring out are often your highest-value emergency work. Sixty seconds, a few questions, and you'll have a working estimate — in jobs and dollars.",
+      "Missed calls and slow callbacks cost home-services shops jobs, including after-hours emergency work. Sixty seconds, a few questions, and you'll have a working estimate — in jobs and dollars. The figures are planning estimates, not measured client results.",
     crossLink:
       "Curious what missed calls and slow callbacks cost your shop today? Run the 60-second calculator.",
     section: {

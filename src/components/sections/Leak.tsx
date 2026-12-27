@@ -6,22 +6,22 @@ const leaks = [
     n: "01",
     label: "Missed calls",
     headline: "After hours, calls often go to voicemail.",
-    body: "On average, service businesses miss around 23% of inbound calls, and most aren&rsquo;t called back. Those leads usually find a competitor on the next search.",
-    metric: { v: "23%", l: "calls missed (industry avg)" },
+    body: "When the front desk is busy or closed, inbound calls can ring out. Those callers often try the next business rather than leaving a voicemail.",
+    metric: { v: "After hours", l: "when coverage usually drops" },
   },
   {
     n: "02",
     label: "Slow follow-up",
-    headline: "Form fills often wait 47 minutes for a reply.",
-    body: "Lead-response data is consistent: contact a lead within 60 seconds and you&rsquo;re around 8x more likely to qualify them. Most teams take 47 minutes — by which point a few competitors will already have replied.",
-    metric: { v: "47m", l: "median time-to-first-reply" },
+    headline: "Form fills wait while the team is with customers.",
+    body: "A new enquiry cools quickly if nobody replies. The useful measure is your own time-to-first-response, not a generic industry average.",
+    metric: { v: "Speed", l: "time from enquiry to first reply" },
   },
   {
     n: "03",
     label: "No review flow",
-    headline: "Your best patients rarely leave a review.",
-    body: "Google review velocity drives ranking, ad relevance, and trust. Without a systematic, day-after-the-appointment ask, you tend to collect a fraction of what you&rsquo;ve earned.",
-    metric: { v: "1 in 12", l: "happy patients leave a review" },
+    headline: "Happy customers rarely leave a review unless asked.",
+    body: "Review volume affects trust and local visibility. Without a systematic ask after the appointment, most of the reviews you have earned never get written.",
+    metric: { v: "Ask", l: "a day-after-appointment request" },
   },
 ];
 
@@ -70,16 +70,15 @@ export function Leak() {
                     <h3 className="text-xl font-semibold tracking-tight text-foreground md:text-[22px]">
                       {leak.headline}
                     </h3>
-                    <p
-                      className="mt-2 text-[15px] leading-relaxed text-muted-foreground"
-                      dangerouslySetInnerHTML={{ __html: leak.body }}
-                    />
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+                      {leak.body}
+                    </p>
                   </div>
                 </div>
 
                 <div className="col-span-12 flex items-center gap-4 border-t border-border/50 pt-4 md:col-span-3 md:flex-col md:items-end md:border-l md:border-t-0 md:pl-4 md:pt-0 md:text-right">
                   <span
-                    className="heat-text font-mono text-3xl font-semibold tracking-tight md:text-[40px]"
+                    className="heat-text font-mono text-2xl font-semibold tracking-tight md:text-[28px]"
                     style={{ fontVariantNumeric: "tabular-nums" }}
                   >
                     {leak.metric.v}

@@ -82,7 +82,7 @@ export function Hero() {
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <div className="conic-border inline-flex rounded-md">
-                <Button variant="hero" size="xl" href="#contact">
+                <Button variant="hero" size="xl" href="#contact" data-cta="hero-strategy-call">
                   Book a 30-min strategy call
                 </Button>
               </div>

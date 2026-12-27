@@ -38,7 +38,7 @@ export const chiropractic: Vertical = {
     metrics: [
       { v: "24/7", l: "every call answered — floor, lunch, nights, weekends" },
       { v: "Seconds", l: "to book a new patient, not hours to call back" },
-      { v: "$1,000+", l: "value of a plan of care you keep off voicemail" },
+      { v: "Booked", l: "new patients written back to your calendar" },
     ],
     demoPrompts: [
       "Ask if you take my insurance",
@@ -80,9 +80,9 @@ export const chiropractic: Vertical = {
     lede:
       "Your busiest hours are exactly when the front desk is pulled onto the floor — adjustments, therapy, checkouts. And a new patient in pain doesn't leave a voicemail. They call the next practice on the list.",
     stats: [
-      { v: "Up to 35%", l: "of calls to practices go unanswered" },
-      { v: "$1,000–3,000", l: "value of a new patient's plan of care" },
-      { v: "78%", l: "of callers book with whoever responds first" },
+      { v: "Missed", l: "calls while the team is on the floor" },
+      { v: "Value", l: "a kept plan of care is worth more than a missed call" },
+      { v: "First", l: "new patients often book whoever answers" },
     ],
   },
 
@@ -270,7 +270,7 @@ export const chiropractic: Vertical = {
   calcCopy: {
     h1: { before: "See what ", highlight: "missed calls", after: " cost your practice." },
     subhead:
-      "Up to 35% of calls to practices go unanswered, and 78% of patients book with whoever responds first. Sixty seconds, a few questions, and you'll have a working estimate — in new patients and dollars.",
+      "Missed calls and slow replies cost practices new patients. Sixty seconds, a few questions, and you'll have a working estimate — in new patients and dollars. The figures are planning estimates, not measured client results.",
     crossLink:
       "Curious what missed calls and slow replies cost your practice today? Run the 60-second calculator.",
     section: {

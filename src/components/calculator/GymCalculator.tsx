@@ -223,11 +223,11 @@ export function GymCalculator() {
           </div>
 
           <p className="mt-7 max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">
-            These are estimates built on industry averages — around 23% of
-            calls to service businesses go unanswered, and leads contacted
-            within 60 seconds are about 8x more likely to qualify. Your real
-            numbers might land higher or lower, and we&rsquo;d be happy to walk
-            through them with you properly.
+            These are planning estimates built from the answers you entered
+            and internal calculator assumptions. They are not measured Xovera
+            client results, and they are not a published industry benchmark.
+            Your real numbers might land higher or lower, and we&rsquo;d be
+            happy to walk through them with you properly.
           </p>
           <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">
             We&rsquo;ll email a copy of this breakdown to{" "}

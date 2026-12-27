@@ -10,6 +10,11 @@ import {
 } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
+import {
+  attributionForLeadPayload,
+  trackFormStart,
+  trackFormSubmit,
+} from "@/lib/organicEvents";
 
 const AD_SPEND = [
   "Less than $2,000",
@@ -84,6 +89,13 @@ export function ContactForm() {
   // Anti-spam
   const formStartTime = useRef(Date.now());
   const [honeypot, setHoneypot] = useState("");
+  const formStarted = useRef(false);
+
+  const markFormStart = () => {
+    if (formStarted.current) return;
+    formStarted.current = true;
+    trackFormStart("contact");
+  };
 
   const firstFieldId = useId();
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -162,11 +174,21 @@ export function ContactForm() {
           ...data,
           website: honeypot,
           formStartTime: formStartTime.current,
+          ...attributionForLeadPayload(),
         }),
       });
+      const json = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        ok?: boolean;
+        accepted?: boolean;
+      };
       if (!res.ok) {
-        const json = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(json.error ?? "Something went wrong.");
+      }
+      // Count a submission only when the API confirms it was accepted.
+      // Honeypot and time-trap responses stay { ok: true } without accepted.
+      if (json.accepted === true) {
+        trackFormSubmit("contact");
       }
       setSubmitted(true);
     } catch (err) {
@@ -202,7 +224,10 @@ export function ContactForm() {
 
   return (
     <div className="gradient-border rounded-lg">
-      <div className="rounded-lg bg-card p-6 shadow-card md:p-8">
+      <div
+        className="rounded-lg bg-card p-6 shadow-card md:p-8"
+        onFocusCapture={markFormStart}
+      >
         {/* Progress */}
         <div className="mb-6">
           <div className="mb-2 flex items-baseline justify-between">

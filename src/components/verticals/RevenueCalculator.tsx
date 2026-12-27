@@ -228,12 +228,13 @@ export function RevenueCalculator({ vertical }: { vertical: Vertical }) {
           </div>
 
           <p className="mt-7 max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">
-            These are estimates built on industry averages — up to 35% of calls
-            to service businesses go unanswered, and 78% of callers book with
-            whoever answers first. Each {calc.unitSingular} you keep is worth
-            about {formatUSD(results.customerValue)} to your {vertical.noun} over
-            time. Your real numbers might land higher or lower, and we&rsquo;d be
-            happy to walk through them with you.
+            These are planning estimates built from the answers you entered
+            and internal calculator assumptions. They are not measured Xovera
+            client results, and they are not a published industry benchmark.
+            Each {calc.unitSingular} you keep is valued at about{" "}
+            {formatUSD(results.customerValue)} in this estimate. Your real
+            numbers might land higher or lower, and we&rsquo;d be happy to
+            walk through them with you.
           </p>
           <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-muted-foreground">
             We&rsquo;ll email a copy of this breakdown to{" "}

@@ -17,6 +17,15 @@ interface ContactPayload {
   // anti-spam
   website?: string;
   formStartTime?: number;
+  // attribution only — never used as analytics PII
+  landingPage?: string;
+  submitPage?: string;
+  trafficChannel?: string;
+  market?: string;
+  referrerHost?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
 }
 
 function isValidEmail(s: string): boolean {
@@ -41,7 +50,7 @@ export async function POST(request: Request) {
 
   // Honeypot — bots fill this; real users don't see it.
   if (body.website && body.website.length > 0) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, accepted: false });
   }
 
   // Time-trap — anything under 3 seconds is almost certainly a bot.
@@ -49,7 +58,7 @@ export async function POST(request: Request) {
     typeof body.formStartTime === "number" &&
     Date.now() - body.formStartTime < MIN_FORM_DURATION_MS
   ) {
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, accepted: false });
   }
 
   const firstName = clamp(body.firstName ?? "", 50);
@@ -94,6 +103,14 @@ export async function POST(request: Request) {
     role,
     notes,
     smsOptIn,
+    landingPage: clamp(body.landingPage ?? "", 200),
+    submitPage: clamp(body.submitPage ?? "", 200),
+    trafficChannel: clamp(body.trafficChannel ?? "", 40),
+    market: clamp(body.market ?? "", 20),
+    referrerHost: clamp(body.referrerHost ?? "", 200),
+    utmSource: clamp(body.utmSource ?? "", 200),
+    utmMedium: clamp(body.utmMedium ?? "", 200),
+    utmCampaign: clamp(body.utmCampaign ?? "", 200),
     submittedAt: new Date().toISOString(),
     userAgent: request.headers.get("user-agent") ?? undefined,
     ip:
@@ -135,5 +152,5 @@ export async function POST(request: Request) {
     capiContextFromRequest(request),
   );
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, accepted: true });
 }

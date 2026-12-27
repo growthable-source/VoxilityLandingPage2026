@@ -79,10 +79,10 @@ export function VoxAI() {
 
         <div className="lg:col-span-5">
           <div className="grid grid-cols-2 gap-3 font-mono text-[12px]">
-            <Stat value="00:04s" label="avg first reply" />
+            <Stat value="Seconds" label="target first reply" />
             <Stat value="<3" label="rings to answer" />
-            <Stat value="94%" label="missed-call save" hot />
-            <Stat value="24/7" label="global coverage" />
+            <Stat value="Rescue" label="missed-call follow-up" hot />
+            <Stat value="24/7" label="coverage" />
           </div>
         </div>
       </div>
